@@ -70,6 +70,8 @@ try {
     }
     await p.click('.tabs a[href*="tab=test"]');
     await f.locator("fieldset").first().waitFor();
+    // Wait for the iframe's initial resize before clicking inside the quiz.
+    await p.waitForFunction(() => !!document.querySelector("iframe")?.style.height);
     await f
       .locator("fieldset")
       .evaluateAll((items) =>
