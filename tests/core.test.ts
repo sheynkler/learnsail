@@ -10,7 +10,9 @@ test("catalog", () => {
     entries.reduce((s, e) => s + e.hours!, 0),
     56,
   );
-  assert.equal(files.size, 19);
+  assert.equal(files.size, 21);
+  for (const id of ["lesson-001", "lesson-002"])
+    assert.ok(files.has(`media/lessons/${id}/videos/ru.mp4`));
   assert.match(entries[5].titles.ru, /метеорология/);
   assert.match(entries[7].titles.ru, /навигация/);
 });
