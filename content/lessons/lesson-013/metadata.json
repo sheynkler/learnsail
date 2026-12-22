@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "lesson-013",
+  "type": "lesson",
+  "version": "1.0.0",
+  "status": "published",
+  "materials": {
+    "de": {
+      "theory": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "de.html"
+      },
+      "test": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "tests/de.html",
+        "testId": "lesson-013-quiz",
+        "testVersion": "1-de"
+      }
+    },
+    "en": {
+      "theory": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "en.html"
+      },
+      "test": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "tests/en.html",
+        "testId": "lesson-013-quiz",
+        "testVersion": "1-en"
+      }
+    },
+    "ru": {
+      "theory": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "ru.html"
+      },
+      "test": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "tests/ru.html",
+        "testId": "lesson-013-quiz",
+        "testVersion": "1-ru"
+      }
+    }
+  },
+  "updatedAt": "2026-12-22"
+}

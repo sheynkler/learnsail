@@ -24,7 +24,7 @@ try {
   });
   let attempts = 0;
   const videos = new Set(["ru1", "en1", "de1", "ru2", "ru3", "ru4", "ru5"]);
-  for (let n = 1; n <= 10; n++) {
+  for (let n = 1; n <= 20; n++) {
     for (const lang of ["ru", "en", "de"]) {
       const code = lang + n;
       const url = root + lang + "/lesson-" + String(n).padStart(3, "0") + "/";
@@ -35,13 +35,17 @@ try {
         figs.map((fig) => {
           const input = fig.querySelector("[data-key]");
           const before = fig.innerHTML;
-          if (input.tagName === "SELECT")
-            input.selectedIndex =
-              (input.selectedIndex + 1) % input.options.length;
-          else input.value = input.value === input.max ? input.min : input.max;
-          input.dispatchEvent(
-            new Event(input.tagName === "SELECT" ? "change" : "input"),
-          );
+          // Several scenarios can legitimately produce the same result.
+          if (input.tagName === "SELECT") {
+            for (let i = 0; i < input.options.length; i++) {
+              input.selectedIndex = i;
+              input.dispatchEvent(new Event("change"));
+              if (before !== fig.innerHTML) break;
+            }
+          } else {
+            input.value = input.value === input.max ? input.min : input.max;
+            input.dispatchEvent(new Event("input"));
+          }
           return [fig.id, !!fig.querySelector("svg"), before !== fig.innerHTML];
         }),
       );
