@@ -24,6 +24,34 @@
         "version": "1.0.0",
         "path": "videos/ru.mp4"
       }
+    },
+    "de": {
+      "theory": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "de.html"
+      },
+      "test": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "tests/de.html",
+        "testId": "lesson-002-quiz",
+        "testVersion": "1-de"
+      }
+    },
+    "en": {
+      "theory": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "en.html"
+      },
+      "test": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "tests/en.html",
+        "testId": "lesson-002-quiz",
+        "testVersion": "1-en"
+      }
     }
   }
 }

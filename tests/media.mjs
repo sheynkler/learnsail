@@ -23,92 +23,99 @@ try {
     if (r.status() >= 400) errors.push(r.url());
   });
   let attempts = 0;
-  for (const code of ["ru1", "en1", "de1", "ru2", "ru3", "ru4", "ru5"]) {
-    const url = root + code.slice(0, 2) + "/lesson-00" + code[2] + "/";
-    await p.goto(url);
-    const f = p.frameLocator("iframe");
-    await f.locator(".drawing svg").first().waitFor();
-    const diagrams = await f.locator(".interactive").evaluateAll((figs) =>
-      figs.map((fig) => {
-        const input = fig.querySelector("[data-key]");
-        const before = fig.innerHTML;
-        if (input.tagName === "SELECT")
-          input.selectedIndex =
-            (input.selectedIndex + 1) % input.options.length;
-        else input.value = input.value === input.max ? input.min : input.max;
-        input.dispatchEvent(
-          new Event(input.tagName === "SELECT" ? "change" : "input"),
-        );
-        return [fig.id, !!fig.querySelector("svg"), before !== fig.innerHTML];
-      }),
-    );
-    console.log(code, JSON.stringify(diagrams));
-    assert.ok(diagrams.length && diagrams.every((x) => x[1] && x[2]));
-    await p.click(".tabs a:nth-child(2)");
-    const video = p.locator("video");
-    await video.evaluate(async (el) => {
-      el.muted = true;
-      await el.play();
-    });
-    await p.waitForFunction(
-      () => document.querySelector("video").currentTime > 0.1,
-    );
-    for (const [width, height] of [
-      [1440, 900],
-      [390, 844],
-      [844, 390],
-    ]) {
-      await p.setViewportSize({ width, height });
-      await video.evaluate((el) => {
-        const box = el.getBoundingClientRect();
-        const area = el.parentElement.getBoundingClientRect();
-        const ratio = el.videoWidth / el.videoHeight;
-        const expected = Math.min(area.width, innerHeight * 0.8 * ratio);
-        if (
-          Math.abs(box.width - expected) > 1 ||
-          Math.abs(box.height * ratio - box.width) > 1 ||
-          Math.abs(box.left + box.right - area.left - area.right) > 2
-        )
-          throw Error(`Unexpected video layout: ${JSON.stringify(box)}`);
-      });
-    }
-    await p.setViewportSize({ width: 1280, height: 720 });
-    console.log(
-      code,
-      await video.evaluate(async (el) => {
-        el.pause();
-        await new Promise((resolve) => {
-          el.onseeked = resolve;
-          el.currentTime = el.duration / 2;
-        });
-        return [el.videoWidth, el.duration, el.currentTime];
-      }),
-    );
-    await p.click('.tabs a[href*="tab=test"]');
-    await f.locator("fieldset").first().waitFor();
-    // Wait for the iframe's initial resize before clicking inside the quiz.
-    await p.waitForFunction(
-      () => !!document.querySelector("iframe")?.style.height,
-    );
-    await f
-      .locator("fieldset")
-      .evaluateAll((items) =>
-        items.forEach((q) =>
-          q.querySelectorAll("input")[+q.dataset.correct].click(),
-        ),
+  const videos = new Set(["ru1", "en1", "de1", "ru2", "ru3", "ru4", "ru5"]);
+  for (let n = 1; n <= 10; n++) {
+    for (const lang of ["ru", "en", "de"]) {
+      const code = lang + n;
+      const url = root + lang + "/lesson-" + String(n).padStart(3, "0") + "/";
+      await p.goto(url);
+      const f = p.frameLocator("iframe");
+      await f.locator(".drawing svg").first().waitFor();
+      const diagrams = await f.locator(".interactive").evaluateAll((figs) =>
+        figs.map((fig) => {
+          const input = fig.querySelector("[data-key]");
+          const before = fig.innerHTML;
+          if (input.tagName === "SELECT")
+            input.selectedIndex =
+              (input.selectedIndex + 1) % input.options.length;
+          else input.value = input.value === input.max ? input.min : input.max;
+          input.dispatchEvent(
+            new Event(input.tagName === "SELECT" ? "change" : "input"),
+          );
+          return [fig.id, !!fig.querySelector("svg"), before !== fig.innerHTML];
+        }),
       );
-    await f.locator("button[type=button]").click();
-    await p.waitForFunction(
-      (n) => JSON.parse(localStorage["learnsail.v1"]).attempts.length === n,
-      ++attempts,
-    );
-    assert.equal(
-      await p.evaluate(
-        () => JSON.parse(localStorage["learnsail.v1"]).attempts.at(-1).percent,
-      ),
-      100,
-    );
-    console.log(code, "quiz OK");
+      console.log(code, JSON.stringify(diagrams));
+      assert.ok(diagrams.length && diagrams.every((x) => x[1] && x[2]));
+      if (videos.has(code)) {
+        await p.click(".tabs a:nth-child(2)");
+        const video = p.locator("video");
+        await video.evaluate(async (el) => {
+          el.muted = true;
+          await el.play();
+        });
+        await p.waitForFunction(
+          () => document.querySelector("video").currentTime > 0.1,
+        );
+        for (const [width, height] of [
+          [1440, 900],
+          [390, 844],
+          [844, 390],
+        ]) {
+          await p.setViewportSize({ width, height });
+          await video.evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            const area = el.parentElement.getBoundingClientRect();
+            const ratio = el.videoWidth / el.videoHeight;
+            const expected = Math.min(area.width, innerHeight * 0.8 * ratio);
+            if (
+              Math.abs(box.width - expected) > 1 ||
+              Math.abs(box.height * ratio - box.width) > 1 ||
+              Math.abs(box.left + box.right - area.left - area.right) > 2
+            )
+              throw Error(`Unexpected video layout: ${JSON.stringify(box)}`);
+          });
+        }
+        await p.setViewportSize({ width: 1280, height: 720 });
+        console.log(
+          code,
+          await video.evaluate(async (el) => {
+            el.pause();
+            await new Promise((resolve) => {
+              el.onseeked = resolve;
+              el.currentTime = el.duration / 2;
+            });
+            return [el.videoWidth, el.duration, el.currentTime];
+          }),
+        );
+      }
+      await p.click('.tabs a[href*="tab=test"]');
+      await f.locator("fieldset").first().waitFor();
+      // Wait for the iframe's initial resize before clicking inside the quiz.
+      await p.waitForFunction(
+        () => !!document.querySelector("iframe")?.style.height,
+      );
+      await f
+        .locator("fieldset")
+        .evaluateAll((items) =>
+          items.forEach((q) =>
+            q.querySelectorAll("input")[+q.dataset.correct].click(),
+          ),
+        );
+      await f.locator("button[type=button]").click();
+      await p.waitForFunction(
+        (n) => JSON.parse(localStorage["learnsail.v1"]).attempts.length === n,
+        ++attempts,
+      );
+      assert.equal(
+        await p.evaluate(
+          () =>
+            JSON.parse(localStorage["learnsail.v1"]).attempts.at(-1).percent,
+        ),
+        100,
+      );
+      console.log(code, "quiz OK");
+    }
   }
   assert.deepEqual(errors, []);
 } finally {
