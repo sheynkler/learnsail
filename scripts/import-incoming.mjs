@@ -120,7 +120,7 @@ check.addEventListener('click',`,
     materials[l] = {
       theory: file(l + ".html"),
       test: { ...file("tests/" + l + ".html"), testId, testVersion },
-      video: { ...materials.ru.video, status: "draft" },
+      video: materials.ru.video,
     };
     console.log(id, l, (quiz.match(/<fieldset/g) || []).length);
   }

@@ -45,49 +45,51 @@ try {
     console.log(code, JSON.stringify(diagrams));
     assert.ok(diagrams.length && diagrams.every((x) => x[1] && x[2]));
     await p.click(".tabs a:nth-child(2)");
-    if (code === "ru1" || code === "ru2") {
-      assert.equal(await p.locator("video").count(), 0);
-    } else {
-      const video = p.locator("video");
-      await video.evaluate(async (el) => {
-        el.muted = true;
-        await el.play();
+    const video = p.locator("video");
+    await video.evaluate(async (el) => {
+      el.muted = true;
+      await el.play();
+    });
+    await p.waitForFunction(
+      () => document.querySelector("video").currentTime > 0.1,
+    );
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+      [844, 390],
+    ]) {
+      await p.setViewportSize({ width, height });
+      await video.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const area = el.parentElement.getBoundingClientRect();
+        const ratio = el.videoWidth / el.videoHeight;
+        const expected = Math.min(area.width, innerHeight * 0.8 * ratio);
+        if (
+          Math.abs(box.width - expected) > 1 ||
+          Math.abs(box.height * ratio - box.width) > 1 ||
+          Math.abs(box.left + box.right - area.left - area.right) > 2
+        )
+          throw Error(`Unexpected video layout: ${JSON.stringify(box)}`);
       });
-      await p.waitForFunction(
-        () => document.querySelector("video").currentTime > 0.1,
-      );
-      for (const [width, height] of [[1440, 900], [390, 844], [844, 390]]) {
-        await p.setViewportSize({ width, height });
-        await video.evaluate((el) => {
-          const box = el.getBoundingClientRect();
-          const area = el.parentElement.getBoundingClientRect();
-          const ratio = el.videoWidth / el.videoHeight;
-          const expected = Math.min(area.width, innerHeight * 0.8 * ratio);
-          if (
-            Math.abs(box.width - expected) > 1 ||
-            Math.abs(box.height * ratio - box.width) > 1 ||
-            Math.abs(box.left + box.right - area.left - area.right) > 2
-          )
-            throw Error(`Unexpected video layout: ${JSON.stringify(box)}`);
-        });
-      }
-      await p.setViewportSize({ width: 1280, height: 720 });
-      console.log(
-        code,
-        await video.evaluate(async (el) => {
-          el.pause();
-          await new Promise((resolve) => {
-            el.onseeked = resolve;
-            el.currentTime = el.duration / 2;
-          });
-          return [el.videoWidth, el.duration, el.currentTime];
-        }),
-      );
     }
+    await p.setViewportSize({ width: 1280, height: 720 });
+    console.log(
+      code,
+      await video.evaluate(async (el) => {
+        el.pause();
+        await new Promise((resolve) => {
+          el.onseeked = resolve;
+          el.currentTime = el.duration / 2;
+        });
+        return [el.videoWidth, el.duration, el.currentTime];
+      }),
+    );
     await p.click('.tabs a[href*="tab=test"]');
     await f.locator("fieldset").first().waitFor();
     // Wait for the iframe's initial resize before clicking inside the quiz.
-    await p.waitForFunction(() => !!document.querySelector("iframe")?.style.height);
+    await p.waitForFunction(
+      () => !!document.querySelector("iframe")?.style.height,
+    );
     await f
       .locator("fieldset")
       .evaluateAll((items) =>

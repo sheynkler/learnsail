@@ -20,7 +20,7 @@
         "testVersion": "1-ru"
       },
       "video": {
-        "status": "draft",
+        "status": "published",
         "version": "1.0.0",
         "path": "videos/ru.mp4"
       }
