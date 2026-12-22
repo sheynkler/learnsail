@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fixture</title>
+  </head>
+  <body>
+    <form>
+      <label>1 + 1 <input required /></label><button type="button">Check</button
+      ><button type="reset">Reset</button><output aria-live="polite"></output>
+    </form>
+    <script>
+      const form = document.querySelector("form"),
+        button = document.querySelector("button");
+      form.onsubmit = (e) => e.preventDefault();
+      button.onclick = (e) => {
+        e.preventDefault();
+        if (button.disabled) return;
+        const correct = Number(document.querySelector("input").value === "2");
+        document.querySelector("output").value =
+          (correct ? "Correct" : "Incorrect") + " — 1 + 1 = 2";
+        button.disabled = true;
+        window.LearnSail?.result({
+          testId: "fixture",
+          testVersion: "1",
+          language: "en",
+          correct,
+          total: 1,
+          attemptId: String(Date.now()),
+        });
+      };
+      form.onreset = () => (button.disabled = false);
+    </script>
+  </body>
+</html>

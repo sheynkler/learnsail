@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "lesson-005",
+  "type": "lesson",
+  "version": "1.0.0",
+  "status": "published",
+  "updatedAt": "2026-12-21",
+  "materials": {
+    "ru": {
+      "theory": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "ru.html"
+      },
+      "test": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "tests/ru.html",
+        "testId": "lesson-005-quiz",
+        "testVersion": "1-ru"
+      },
+      "video": {
+        "status": "published",
+        "version": "1.0.0",
+        "path": "videos/ru.mp4"
+      }
+    }
+  }
+}

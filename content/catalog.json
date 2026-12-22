@@ -1,0 +1,222 @@
+[
+  {
+    "id": "lesson-001",
+    "type": "lesson",
+    "hours": 2,
+    "order": 1,
+    "titles": {
+      "ru": "Устройство парусной яхты",
+      "en": "Anatomy of a sailing yacht",
+      "de": "Aufbau einer Segelyacht"
+    }
+  },
+  {
+    "id": "lesson-002",
+    "type": "lesson",
+    "hours": 3,
+    "order": 2,
+    "titles": {
+      "ru": "Аэродинамика паруса",
+      "en": "Sail aerodynamics",
+      "de": "Segelaerodynamik"
+    }
+  },
+  {
+    "id": "lesson-003",
+    "type": "lesson",
+    "hours": 2,
+    "order": 3,
+    "titles": {
+      "ru": "Курсы относительно ветра",
+      "en": "Points of sail",
+      "de": "Kurse zum Wind"
+    }
+  },
+  {
+    "id": "lesson-004",
+    "type": "lesson",
+    "hours": 3,
+    "order": 4,
+    "titles": {
+      "ru": "Управление и настройка парусов",
+      "en": "Sail handling and trim",
+      "de": "Segelbedienung und Segeltrimm"
+    }
+  },
+  {
+    "id": "lesson-005",
+    "type": "lesson",
+    "hours": 3,
+    "order": 5,
+    "titles": {
+      "ru": "Повороты и маневрирование",
+      "en": "Turns and manoeuvres",
+      "de": "Wenden und Manöver"
+    }
+  },
+  {
+    "id": "lesson-006",
+    "type": "lesson",
+    "hours": 4,
+    "order": 6,
+    "titles": {
+      "ru": "Морская метеорология",
+      "en": "Marine meteorology",
+      "de": "Maritime Meteorologie"
+    }
+  },
+  {
+    "id": "lesson-007",
+    "type": "lesson",
+    "hours": 3,
+    "order": 7,
+    "titles": {
+      "ru": "Волны, течения и приливы",
+      "en": "Waves, currents and tides",
+      "de": "Wellen, Strömungen und Gezeiten"
+    }
+  },
+  {
+    "id": "lesson-008",
+    "type": "lesson",
+    "hours": 4,
+    "order": 8,
+    "titles": {
+      "ru": "Морская навигация и карты",
+      "en": "Marine navigation and charts",
+      "de": "Seenavigation und Seekarten"
+    }
+  },
+  {
+    "id": "lesson-009",
+    "type": "lesson",
+    "hours": 2,
+    "order": 9,
+    "titles": {
+      "ru": "GPS, картплоттер, AIS",
+      "en": "GPS, chartplotter and AIS",
+      "de": "GPS, Kartenplotter und AIS"
+    }
+  },
+  {
+    "id": "lesson-010",
+    "type": "lesson",
+    "hours": 4,
+    "order": 10,
+    "titles": {
+      "ru": "Международные правила расхождения судов (COLREG)",
+      "en": "International Regulations for Preventing Collisions at Sea (COLREG)",
+      "de": "Kollisionsverhütungsregeln (KVR/COLREG)"
+    }
+  },
+  {
+    "id": "lesson-011",
+    "type": "lesson",
+    "hours": 3,
+    "order": 11,
+    "titles": {
+      "ru": "Швартовка и управление под мотором",
+      "en": "Docking and manoeuvring under power",
+      "de": "Anlegen und Manövrieren unter Motor"
+    }
+  },
+  {
+    "id": "lesson-012",
+    "type": "lesson",
+    "hours": 2,
+    "order": 12,
+    "titles": {
+      "ru": "Постановка на якорь",
+      "en": "Anchoring",
+      "de": "Ankern"
+    }
+  },
+  {
+    "id": "lesson-013",
+    "type": "lesson",
+    "hours": 2,
+    "order": 13,
+    "titles": {
+      "ru": "Морские узлы",
+      "en": "Nautical knots",
+      "de": "Seemannsknoten"
+    }
+  },
+  {
+    "id": "lesson-014",
+    "type": "lesson",
+    "hours": 4,
+    "order": 14,
+    "titles": {
+      "ru": "Безопасность и аварийные ситуации",
+      "en": "Safety and emergencies",
+      "de": "Sicherheit und Notfälle"
+    }
+  },
+  {
+    "id": "lesson-015",
+    "type": "lesson",
+    "hours": 3,
+    "order": 15,
+    "titles": {
+      "ru": "Плавание в штормовых условиях",
+      "en": "Heavy-weather sailing",
+      "de": "Segeln bei Sturm"
+    }
+  },
+  {
+    "id": "lesson-016",
+    "type": "lesson",
+    "hours": 3,
+    "order": 16,
+    "titles": {
+      "ru": "Двигатель и технические системы яхты",
+      "en": "Yacht engine and technical systems",
+      "de": "Motor und technische Systeme der Yacht"
+    }
+  },
+  {
+    "id": "lesson-017",
+    "type": "lesson",
+    "hours": 2,
+    "order": 17,
+    "titles": {
+      "ru": "Радиосвязь и морская терминология",
+      "en": "Marine radio and terminology",
+      "de": "Seefunk und nautische Fachsprache"
+    }
+  },
+  {
+    "id": "lesson-018",
+    "type": "lesson",
+    "hours": 3,
+    "order": 18,
+    "titles": {
+      "ru": "Планирование морского перехода",
+      "en": "Passage planning",
+      "de": "Törnplanung"
+    }
+  },
+  {
+    "id": "lesson-019",
+    "type": "lesson",
+    "hours": 2,
+    "order": 19,
+    "titles": {
+      "ru": "Управление экипажем",
+      "en": "Crew management",
+      "de": "Crewführung"
+    }
+  },
+  {
+    "id": "lesson-020",
+    "type": "lesson",
+    "hours": 2,
+    "order": 20,
+    "titles": {
+      "ru": "Итоговый теоретический экзамен",
+      "en": "Final theory exam",
+      "de": "Theorie-Abschlussprüfung"
+    }
+  }
+]

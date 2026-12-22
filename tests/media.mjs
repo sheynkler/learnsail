@@ -1,0 +1,91 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({ channel: "msedge" });
+try {
+  const p = await browser.newPage();
+  p.setDefaultTimeout(7500);
+  const errors = [];
+  p.on("pageerror", (e) => {
+    errors.push(e.message);
+    console.error(e.message);
+  });
+  p.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  let attempts = 0;
+  for (const code of ["ru1", "en1", "de1", "ru2", "ru3", "ru4", "ru5"]) {
+    const url =
+      "http://127.0.0.1:4321/" +
+      code.slice(0, 2) +
+      "/lesson-00" +
+      code[2] +
+      "/";
+    await p.goto(url);
+    const f = p.frameLocator("iframe");
+    await f.locator(".drawing svg").first().waitFor();
+    const diagrams = await f.locator(".interactive").evaluateAll((figs) =>
+      figs.map((fig) => {
+        const input = fig.querySelector("[data-key]");
+        const before = fig.innerHTML;
+        if (input.tagName === "SELECT")
+          input.selectedIndex =
+            (input.selectedIndex + 1) % input.options.length;
+        else input.value = input.value === input.max ? input.min : input.max;
+        input.dispatchEvent(
+          new Event(input.tagName === "SELECT" ? "change" : "input"),
+        );
+        return [fig.id, !!fig.querySelector("svg"), before !== fig.innerHTML];
+      }),
+    );
+    console.log(code, JSON.stringify(diagrams));
+    assert.ok(diagrams.every((x) => x[1]));
+    await p.click(".tabs a:nth-child(2)");
+    if (code === "ru1" || code === "ru2") {
+      assert.equal(await p.locator("video").count(), 0);
+    } else {
+      const video = p.locator("video");
+      await video.evaluate(async (el) => {
+        el.muted = true;
+        await el.play();
+      });
+      await p.waitForFunction(
+        () => document.querySelector("video").currentTime > 0.1,
+      );
+      console.log(
+        code,
+        await video.evaluate(async (el) => {
+          el.pause();
+          await new Promise((resolve) => {
+            el.onseeked = resolve;
+            el.currentTime = el.duration / 2;
+          });
+          return [el.videoWidth, el.duration, el.currentTime];
+        }),
+      );
+    }
+    await p.click(".tabs a:nth-child(4)");
+    await f.locator("fieldset").first().waitFor();
+    await f
+      .locator("fieldset")
+      .evaluateAll((items) =>
+        items.forEach((q) =>
+          q.querySelectorAll("input")[+q.dataset.correct].click(),
+        ),
+      );
+    await f.locator("button[type=button]").click();
+    await p.waitForFunction(
+      (n) => JSON.parse(localStorage["learnsail.v1"]).attempts.length === n,
+      ++attempts,
+    );
+    assert.equal(
+      await p.evaluate(
+        () => JSON.parse(localStorage["learnsail.v1"]).attempts.at(-1).percent,
+      ),
+      100,
+    );
+    console.log(code, "quiz OK");
+  }
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}

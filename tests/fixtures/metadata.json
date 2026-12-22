@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "lesson-021",
+  "type": "lesson",
+  "version": "1",
+  "status": "published",
+  "updatedAt": "2026-12-21",
+  "materials": {
+    "ru": {
+      "theory": {
+        "status": "published",
+        "path": "ru.html",
+        "version": "1"
+      },
+      "practice": {
+        "status": "draft",
+        "version": "1",
+        "path": "draft.html"
+      },
+      "video": {
+        "version": "1",
+        "status": "published",
+        "url": "https://example.invalid/video.mp4"
+      }
+    },
+    "en": {
+      "test": {
+        "status": "published",
+        "version": "1",
+        "path": "en.html",
+        "testId": "fixture",
+        "testVersion": "1"
+      }
+    }
+  }
+}
