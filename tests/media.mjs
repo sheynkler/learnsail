@@ -1,9 +1,19 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
-const browser = await chromium.launch({ channel: "msedge" });
+import { server } from "../scripts/serve.mjs";
+const browser = await chromium.launch({
+  channel: process.platform === "win32" ? "msedge" : "chrome",
+});
+const srv = server();
 try {
+  const base = process.argv[2] || "/";
+  if (!base.startsWith("https://"))
+    await new Promise((resolve) => srv.listen(0, "127.0.0.1", resolve));
+  const root = srv.listening
+    ? `http://127.0.0.1:${srv.address().port}${base}`
+    : base;
   const p = await browser.newPage();
-  p.setDefaultTimeout(7500);
+  p.setDefaultTimeout(20000);
   const errors = [];
   p.on("pageerror", (e) => {
     errors.push(e.message);
@@ -14,12 +24,7 @@ try {
   });
   let attempts = 0;
   for (const code of ["ru1", "en1", "de1", "ru2", "ru3", "ru4", "ru5"]) {
-    const url =
-      "http://127.0.0.1:4321/" +
-      code.slice(0, 2) +
-      "/lesson-00" +
-      code[2] +
-      "/";
+    const url = root + code.slice(0, 2) + "/lesson-00" + code[2] + "/";
     await p.goto(url);
     const f = p.frameLocator("iframe");
     await f.locator(".drawing svg").first().waitFor();
@@ -38,7 +43,7 @@ try {
       }),
     );
     console.log(code, JSON.stringify(diagrams));
-    assert.ok(diagrams.every((x) => x[1]));
+    assert.ok(diagrams.length && diagrams.every((x) => x[1] && x[2]));
     await p.click(".tabs a:nth-child(2)");
     if (code === "ru1" || code === "ru2") {
       assert.equal(await p.locator("video").count(), 0);
@@ -63,7 +68,7 @@ try {
         }),
       );
     }
-    await p.click(".tabs a:nth-child(4)");
+    await p.click('.tabs a[href*="tab=test"]');
     await f.locator("fieldset").first().waitFor();
     await f
       .locator("fieldset")
@@ -87,5 +92,6 @@ try {
   }
   assert.deepEqual(errors, []);
 } finally {
+  if (srv.listening) srv.close();
   await browser.close();
 }
