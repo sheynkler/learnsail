@@ -227,6 +227,11 @@ ${!id ? landing() : item ? study(item) : `<main class="wrap section"><h1>${esc(t
       });
       const key = id + ":" + v;
       player.onloadedmetadata = () => {
+        if (player.videoWidth && player.videoHeight)
+          player.style.setProperty(
+            "--video-ratio",
+            String(player.videoWidth / player.videoHeight),
+          );
         if (data.positions[key] < player.duration)
           player.currentTime = data.positions[key];
       };

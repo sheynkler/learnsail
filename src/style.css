@@ -372,7 +372,14 @@ iframe {
 }
 video {
   background: #000;
-  aspect-ratio: 16/9;
+  margin-inline: auto;
+  aspect-ratio: auto 9/16;
+  max-width: calc(80vh * var(--video-ratio, 9 / 16));
+  max-width: calc(80dvh * var(--video-ratio, 9 / 16));
+}
+video:fullscreen {
+  max-width: none;
+  margin: 0;
 }
 .pager {
   justify-content: space-between;

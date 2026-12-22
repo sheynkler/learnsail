@@ -56,6 +56,22 @@ try {
       await p.waitForFunction(
         () => document.querySelector("video").currentTime > 0.1,
       );
+      for (const [width, height] of [[1440, 900], [390, 844], [844, 390]]) {
+        await p.setViewportSize({ width, height });
+        await video.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const area = el.parentElement.getBoundingClientRect();
+          const ratio = el.videoWidth / el.videoHeight;
+          const expected = Math.min(area.width, innerHeight * 0.8 * ratio);
+          if (
+            Math.abs(box.width - expected) > 1 ||
+            Math.abs(box.height * ratio - box.width) > 1 ||
+            Math.abs(box.left + box.right - area.left - area.right) > 2
+          )
+            throw Error(`Unexpected video layout: ${JSON.stringify(box)}`);
+        });
+      }
+      await p.setViewportSize({ width: 1280, height: 720 });
       console.log(
         code,
         await video.evaluate(async (el) => {
